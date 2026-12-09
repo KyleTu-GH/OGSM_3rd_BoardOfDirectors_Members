@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OGSM 第三屆理監事候選人專頁</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: pre-line;
+    }
+
+    .line-clamp-4 {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: pre-line;
+    }
+
+    .photo-frame img {
+      transition: transform 0.35s ease;
+    }
+
+    .candidate-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+
+    /* 彈窗捲軸美化 */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .candidate-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased p-3 md:p-6 min-h-screen flex flex-col justify-between">
+
+  <div class="max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- 表頭導航列 -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
+          OG
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg md:text-xl font-extrabold text-slate-900 tracking-tight">OGSM 第三屆理監事候選人專頁</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+              選舉公報與個人資料
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">
+            中華 OGSM 目標管理協會 ‧ 第三屆理監事改選（點選卡片可展開完整簡歷、建議與大圖照片）
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 席次摘要卡片 -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-slate-900 text-white rounded-2xl p-4 md:p-5 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-slate-800 flex items-center justify-center text-amber-400 text-lg shrink-0">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs text-slate-400 font-medium">候選人總計</div>
+            <div class="text-sm font-bold text-slate-100 whitespace-nowrap">第三屆理監事改選</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0 whitespace-nowrap">
+          <div class="text-3xl font-extrabold font-mono text-white inline-flex items-baseline gap-1">
+            <span id="stat-total-candidates">16</span><span class="text-xs font-normal text-slate-400">位</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 md:p-5 border border-blue-200 shadow-xs flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white text-lg shadow-xs shrink-0">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-blue-900">理事候選人</div>
+            <div class="text-xs text-slate-500 mt-0.5 whitespace-nowrap">目標：正選 <strong class="text-blue-700">9</strong> / 候補 3</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0 whitespace-nowrap">
+          <div class="text-3xl font-extrabold font-mono text-blue-700 inline-flex items-baseline gap-1">
+            <span id="stat-director-count">12</span><span class="text-xs font-normal text-blue-500">位</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 md:p-5 border border-purple-200 shadow-xs flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-purple-600 flex items-center justify-center text-white text-lg shadow-xs shrink-0">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-purple-900">監事候選人</div>
+            <div class="text-xs text-slate-500 mt-0.5 whitespace-nowrap">目標：正選 <strong class="text-purple-700">3</strong> / 候補 1</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0 whitespace-nowrap">
+          <div class="text-3xl font-extrabold font-mono text-purple-700 inline-flex items-baseline gap-1">
+            <span id="stat-supervisor-count">4</span><span class="text-xs font-normal text-purple-500">位</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 篩選與搜尋控制列 -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3 sticky top-3 z-20 no-print">
+      <div class="flex flex-wrap items-center gap-2" id="role-tabs">
+        <button data-filter="all" onclick="setRoleFilter('all')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-900 text-white shadow-xs">
+          全部候選人 (<span id="tab-count-all">16</span>)
+        </button>
+        <button data-filter="理事" onclick="setRoleFilter('理事')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
+          <i class="fa-solid fa-user-tie mr-1"></i> 理事候選人 (<span id="tab-count-director">12</span>)
+        </button>
+        <button data-filter="監事" onclick="setRoleFilter('監事')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100">
+          <i class="fa-solid fa-user-check mr-1"></i> 監事候選人 (<span id="tab-count-supervisor">4</span>)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="relative flex-1 md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="搜尋姓名、經歷或建議關鍵字..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:bg-white transition"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs cursor-pointer"
+            title="清除搜尋"
+          >
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 查無結果提示 -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
+        <i class="fa-solid fa-user-slash"></i>
+      </div>
+      <div class="text-sm font-bold text-slate-700">找不到符合條件的候選人</div>
+      <p class="text-xs text-slate-500">請嘗試更換搜尋關鍵字，或點選上方切換「全部候選人」。</p>
+      <button onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer">
+        重設篩選條件
+      </button>
+    </div>
+
+    <!-- 理事候選人區塊 -->
+    <section id="section-directors" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-blue-600 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-blue-600 shadow-xs"></span>
+          <h2 class="text-lg font-extrabold text-slate-900">理事候選人名單</h2>
+          <span id="badge-directors" class="text-xs bg-blue-100 text-blue-800 font-bold px-2.5 py-0.5 rounded-full">共 12 位</span>
+        </div>
+        <span class="text-xs text-slate-500">正選 9 位 / 候補 3 位</span>
+      </div>
+
+      <div id="grid-directors" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- 監事候選人區塊 -->
+    <section id="section-supervisors" class="space-y-4 pt-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-purple-600 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-purple-600 shadow-xs"></span>
+          <h2 class="text-lg font-extrabold text-slate-900">監事候選人名單</h2>
+          <span id="badge-supervisors" class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full">共 4 位</span>
+        </div>
+        <span class="text-xs text-slate-500">正選 3 位 / 候補 1 位</span>
+      </div>
+
+      <div id="grid-supervisors" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 頁尾 -->
+  <footer class="mt-10 text-center text-xs text-slate-400 py-4">
+    OGSM 第三屆第一次會員大會暨理監事改選 ‧ 候選人個人資料專頁 ‧ 資料來源：Google Sheets 報名表單 (回覆)_r1
+  </footer>
+
+  <!-- 候選人完整個人資料彈窗 (Modal) -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-fadeIn">
+      <!-- Modal 頂部列 -->
+      <div id="modal-header" class="px-5 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="modal-role-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">理事候選人</span>
+          <h3 id="modal-name" class="text-xl font-extrabold tracking-tight">候選人姓名</h3>
+          <span id="modal-seq" class="text-xs font-mono text-slate-400">#1</span>
+        </div>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="關閉視窗">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Modal 主內容 -->
+      <div class="overflow-y-auto custom-scroll p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 flex-1">
+        <!-- 左欄：大尺寸個人照片 -->
+        <div class="md:col-span-5 flex flex-col items-center space-y-3">
+          <div class="w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xs aspect-[4/5] relative group">
+            <img id="modal-photo" src="" alt="" class="w-full h-full object-cover object-top cursor-zoom-in" onclick="openPhotoLightbox()" />
+            <div id="modal-photo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-500">
+              <span id="modal-photo-initial" class="text-5xl font-extrabold text-slate-400"></span>
+              <span class="text-xs mt-2 text-slate-400">尚無照片</span>
+            </div>
+            <button onclick="openPhotoLightbox()" class="absolute bottom-3 right-3 bg-slate-900/70 hover:bg-slate-900 text-white text-[11px] px-2.5 py-1 rounded-lg backdrop-blur-xs opacity-90 group-hover:opacity-100 transition cursor-pointer">
+              <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 查看原圖
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center">點選照片可放大檢視完整半身照／形象照</p>
+        </div>
+
+        <!-- 右欄：完整簡歷與建議 -->
+        <div class="md:col-span-7 space-y-5">
+          <div>
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-id-card text-blue-600"></i> 個人簡歷 / 核心經歷
+            </h4>
+            <div id="modal-bio" class="p-4 bg-slate-50 rounded-xl text-sm leading-relaxed text-slate-700 whitespace-pre-wrap break-words border border-slate-200/80"></div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-comment-dots text-purple-600"></i> 對協會的建議、想法或期許
+            </h4>
+            <div id="modal-suggestion" class="p-4 bg-slate-50 rounded-xl text-sm leading-relaxed text-slate-700 whitespace-pre-wrap break-words border border-slate-200/80"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 底部導覽列 -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+        <button id="btn-prev-candidate" onclick="navigateModal(-1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-chevron-left"></i> 上一位
+        </button>
+        <span id="modal-counter" class="text-xs font-mono text-slate-500">1 / 16</span>
+        <button id="btn-next-candidate" onclick="navigateModal(1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          下一位 <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 原圖放大 Lightbox -->
+  <div id="photo-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xs" onclick="closePhotoLightbox()">
+    <button onclick="closePhotoLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer" aria-label="關閉大圖">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxhC8RqEUkRwPF8NULpV3OatgNJo7En_bjzYOp4sFmhu3ZLkK02MUJdF8g0jlFNP6PN7Q/exec";
+
+    // 已下載並整理於專案 photos/ 資料夾的候選人照片對應表
+    const LOCAL_PHOTO_MAP = {
+      "葉家良": "photos/葉家良.jpg",
+      "葉晉佑": "photos/葉家良.jpg",
+      "張佳欽": "photos/張佳欽.jpg",
+      "陳韋竹": "photos/陳韋竹.jpg",
+      "甘坤鑫": "photos/甘坤鑫.jpg",
+      "劉明弘": "photos/劉明弘.jpg",
+      "杜志峰": "photos/杜志峰.jpg",
+      "陳韋安": "photos/陳韋安.jpg",
+      "簡嘉琪": "photos/簡嘉琪.jpg",
+      "許雅鈞": "photos/許雅鈞.jpg",
+      "張藤耀": "photos/張藤耀.jpg",
+      "王南雁": "photos/王南雁.png",
+      "孫效文": "photos/孫效文.jpg",
+      "羅禹希": "photos/羅禹希.jpg",
+      "張德宇": "photos/張德宇.jpg",
+      "蕭聖霖": "photos/蕭聖霖.jpg",
+      "蔡宗穎": "photos/蔡宗穎.jpg"
+    };
+
+    // 內建最新基準資料（來自 Google Sheets 分頁：連結：第三屆 <理事候選人> 報名表單 (回覆)_r1，確保畫面即時渲染，並會再自動向 GAS 同步最新內容）
+    const INITIAL_CANDIDATES = [
+      {
+        sortStr: "1007-093435",
+        name: "葉家良",
+        role: "理事",
+        bio: "https://consultant-max.pages.dev/",
+        suggestion: "支持凱爾!!!"
+      },
+      {
+        sortStr: "1007-123415",
+        name: "張佳欽",
+        role: "理事",
+        bio: "OGSM 現任理事",
+        suggestion: "願意貢獻自己的時間，提昇會員對OGSM 的進一步深度討論及分享"
+      },
+      {
+        sortStr: "1012-171223",
+        name: "陳韋竹",
+        role: "理事",
+        bio: "OGSM協會理事, 台灣網商協會理事, 笠源科技股份有限公司副總, JW智緯管理顧問公司特聘顧問",
+        suggestion: "推廣OGSM的管理精神到每一個台灣企業，致力於協助想了解此工具的夥伴。"
+      },
+      {
+        sortStr: "1012-173245",
+        name: "甘坤鑫",
+        role: "理事",
+        bio: "協會活動參與",
+        suggestion: "協會蓬勃發展"
+      },
+      {
+        sortStr: "1018-202319",
+        name: "劉明弘",
+        role: "監事",
+        bio: "現任中華OGSM目標管理協會監事長、保聯企業股份有限公司總經理\n中華OGSM目標管理協會 L2 認證顧問暨講師\n擔任第一、二屆 OGSM 講師認證組主辦，具 OGSM 公開班授課經驗\n具約15年製造業經營管理經驗，專注策略規劃、組織管理與 OGSM 實務推動",
+        suggestion: "期許協會持續健全會務運作與財務透明，讓資源運用符合協會宗旨及會員共同利益\n建議以公開班為基礎，建立策略深化、企業實作與講師培育的完整發展路徑，提升 OGSM 的實際應用與推廣成效\n希望以監事角色，持續關注會務執行、經費運用與推動成果，支持協會穩健發展"
+      },
+      {
+        sortStr: "1018-214655",
+        name: "杜志峰",
+        role: "理事",
+        bio: "現職\n企業講師\n中華OGSM目標管理協會 副理事長\n\n經歷\n華銧照明有限公司  總經理\n台灣照明人協會 副理事長\n台灣照明公會 理事、監事",
+        suggestion: "1. 持續推廣 以OGSM 為核心的目標管理\n2. 更彈性多元的課程方式（如案例討論會、點評分享會等）\n3. 能看到敏敏老師以外，更多其他優秀的夥伴曝光"
+      },
+      {
+        sortStr: "1018-215459",
+        name: "陳韋安",
+        role: "理事",
+        bio: "中華 OGSM 目標管理協會-理事\n兆暘集團 培訓部-經理\nMAYO 企業人才發展處-專案經理\n曼都美髮集團-內部講師／營業處課長\n人生教練成長顧問-講師／規劃師\n中華益師益友協會-理事長",
+        suggestion: "持續優質學習，一起前行"
+      },
+      {
+        sortStr: "1018-215729",
+        name: "簡嘉琪",
+        role: "理事",
+        bio: "中華OGSM 目標管理協會副理事長\n華餐飲 主席",
+        suggestion: "相信OGSM能普及，成為翻轉企業變革最有效的工具"
+      },
+      {
+        sortStr: "1018-220659",
+        name: "許雅鈞",
+        role: "監事",
+        bio: "現任 Curves 台灣總部人資管理部總監，主要推動企業人才策略、組織發展、績效獎酬及跨部門管理實務經驗。參與企業 OGSM 策略管理制度導入與深化，致力於將策略目標轉化為具體行動，推動人才發展、組織效能與永續經營。",
+        suggestion: "協會舉辦的活動都很有收穫，每次參與都能學到不同的知識，也帶來許多新的想法與啟發。\n\n期待未來能有更多企業間交流的機會，讓同樣在推動 OGSM 的企業，可以彼此分享實際執行的經驗、遇到的挑戰，以及過程中的調整與學習。相信透過不同企業的交流，能讓大家從彼此的經驗中找到新的方向，也讓 OGSM 在企業內持續深化，大家一起學習、一起成長。"
+      },
+      {
+        sortStr: "1019-085533",
+        name: "張藤耀",
+        role: "理事",
+        bio: "# 展貿科技有限公司-創辦人 21年迄今\n# 中華OGSM目標管理協會 創會理事迄今\n# 台灣網商協會-理事長4年\n# 台灣網商協會-副理事長5年",
+        suggestion: "敏敏老師超棒的, 秘書喬喬辛苦了. "
+      },
+      {
+        sortStr: "1021-215404",
+        name: "王南雁",
+        role: "理事",
+        bio: "現任羌虎跨域生活創辦人暨總經理、台灣自主登山能力推廣協會理事長。\n\n具多年創業經營、組織管理、跨領域專案整合及教育活動策劃經驗，長期投入戶外教育、企業團隊培訓及國內外交流合作，致力於透過體驗學習促進個人與組織的成長。\n\n近年持續精進策略規劃、組織治理、品牌經營與商務溝通能力，並將 OGSM 等管理工具實際運用於企業經營、年度目標設定及團隊協作。\n\n兼具組織管理與第一線實務經驗，擁有旅行業經理人、中華 OGSM 目標管理協會認證講師、外語領隊及野外急救相關專業資格，持續關注跨產業交流、人才培育與組織永續發展議題。\n\n延伸介紹：\n\n王南雁個人簡介：https://reurl.cc/WzQ0LD\n\n羌虎官網｜王南雁介紹：https://mttigertw.com/team/004/nanyen/\n\n羌虎跨域生活公司簡介：https://reurl.cc/EYlVzm",
+        suggestion: "個人認同 OGSM 協會推廣策略管理與目標實踐的理念，也十分珍惜在協會中與不同產業經營者交流、學習的機會。\n\n期待協會未來能持續促進跨產業的經驗交流。個人尤其對一人公司、新創組織，以及第三部門、公部門等非傳統企業組織的經營與跨域協作具有實務經驗及興趣。我認為 OGSM 不只是企業經營管理的工具，更能透過不同領域的實際案例分享與應用，協助更多個人及組織釐清目標、解決問題、創造價值。\n\n在區域推廣方面，個人主要活動區域為南台灣高雄，具備北、中、南各地講座與課程的辦理經驗。建議協會可依據不同地區的市場特性，調整課程推廣方式，發展更貼近在地需求的交流與體驗形式，讓尚未接觸 OGSM 的夥伴先透過體驗產生興趣，再逐步建立深入學習的意願。\n\n若有機會擔任理事，我也樂意運用自身在組織經營、活動策劃、品牌溝通及跨域資源整合的經驗，參與協會的策略討論、對外交流與推廣，與夥伴們共同學習、相互支持，為協會的階段性發展貢獻心力。"
+      },
+      {
+        sortStr: "1102-122437",
+        name: "孫效文",
+        role: "理事",
+        bio: "現職:\n淬睿藝創管顧 CEO, 淬睿私塾公益講座主責、工坊主理人\n禹智生技 IVD 顧問\nCXO 百大顧問\nASIA NEXUS IMPACT 韓日台跨國青創教練\n台政清交業師\n\n學經歷: \n成大化學系 1993, 中正化研所頭士1995, 清華大學EMBA 2011, 陽明交通生醫EMBA 2024\nMEMC (環球晶圓) 1997-1999工程師\n美商陸得斯(美商昂圖) 1999-2005 FAE 經理 \n美商科磊KLA 2006-2021執行業務經理 [2019 全球總裁奬]\n印芯科技 2021-2024, 處長, 資深副總\n淬睿藝創管顧 CEO 2025-\n禹智生技 IVD 總監 2026-\nCXO 百大顧問, MMT, SCPC 職涯規畫顧問, OGSM 認證講師\n\n著作: \nCXO 商戰管理人生跨域有聲書\n國內外期刊論文八篇，2004 期刊封面論文\n傳感器檢測相關專利三篇\n\n產學授課\n商周企業OGSM導讀、康全電訊、諾威量測、勝宏、茂生食品、鮮綠農業科技、印芯科技、國際聯合科技、LAM、CXO、長耳兔，台大、政治、清華、陽明交通、暨南、國防、東吳大學、 新竹女中數資班、高雄人才人力發展促進會，成大校友會、屏東生涯發展協會、竹南勝利堂、策略思維商學院、TSURI 工坊",
+        suggestion: "期許協會推動OGSM 管理工具, 同時協助講師結合自有專長推向企業內與輔導陪跑"
+      },
+      {
+        sortStr: "1102-124140",
+        name: "羅禹希",
+        role: "理事",
+        bio: "第一屆監事、OGSM認證講師",
+        suggestion: "經驗傳承，多方交流"
+      },
+      {
+        sortStr: "1106-011231",
+        name: "張德宇",
+        role: "理事",
+        bio: "第一屆秘書長",
+        suggestion: "持續推展ogsm, 發揚協會創會精神"
+      },
+      {
+        sortStr: "1106-162737",
+        name: "蕭聖霖",
+        role: "監事",
+        bio: "畢業於國立中山大學財務管理學系，現任國富浩華聯合會計師事務所永續發展服務部經理，具備財務管理、企業永續、公司治理及專案管理等跨領域實務經驗。曾任職於KPMG，並具有創業及企業管理經驗，目前主要協助企業推動永續策略、永續報告書、溫室氣體盤查及 IFRS 永續揭露準則導入，致力於將企業願景、治理架構與績效管理相互連結",
+        suggestion: "由於自身具備會計師事務所及財務管理相關背景，希望能運用專業知識，協助協會建立完善的財務管理制度，並就相關財務及法規遵循事項提供建議，善盡監察人職責"
+      },
+      {
+        sortStr: "1208-135840",
+        name: "蔡宗穎",
+        role: "監事",
+        bio: "國立臺北大學歷史學研究所碩士、OGSM協會認證講師，國立臺北大學海山學研究中心前專案經理，現任為品牌策略自雇者/明德高中教師。\n\n長期投入策略管理教學、組織管理、跨域資源整合與專案實踐，具備產官學活動案執行力，每年辦理超過萬人的行銷市集，擁有地方創生及大型活動統籌經驗。\n\n曾參與企業及大專院校OGSM策略培訓，擅長將策略規劃、績效指標與行動計畫轉化為具體執行成果。",
+        suggestion: "期待與協會夥伴共同合作，持續拓展OGSM的應用場域。讓策略管理不再只是企業的管理工具，更能協助一般工作者與中小企業經營者釐清目標、找到方向，並轉化為具體可執行的行動，讓更多人透過OGSM實現目標，創造價值。"
+      }
+    ];
+
+    let allCandidates = [...INITIAL_CANDIDATES];
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let activeModalList = [];
+    let activeModalIndex = -1;
+
+    function escapeHtml(text) {
+      if (!text) return "";
+      const cleaned = String(text).replace(/^[\r\n\s]+/, '').replace(/[\r\n\s]+$/, '');
+      const div = document.createElement('div');
+      div.innerText = cleaned;
+      return div.innerHTML;
+    }
+
+    // 將文字中的網址自動轉為可點擊超連結（在已跳脫 HTML 的字串上處理）
+    function linkifyHtml(escapedText) {
+      return escapedText.replace(
+        /(https?:\/\/[^\s<>"'，。、；）)]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-blue-600 hover:text-blue-800 underline break-all">$1</a>'
+      );
+    }
+
+    // 依「陳韋安」基準微調對齊的 4:5 上半身預覽圖（保留原始照片於「查看原圖」Lightbox 使用）
+    const PREVIEW_PHOTO_MAP = {
+      "葉家良": "photos/preview_葉家良.jpg",
+      "葉晉佑": "photos/preview_葉家良.jpg",
+      "陳韋竹": "photos/preview_陳韋竹.jpg",
+      "甘坤鑫": "photos/preview_甘坤鑫.jpg",
+      "劉明弘": "photos/preview_劉明弘.jpg",
+      "許雅鈞": "photos/preview_許雅鈞.jpg"
+    };
+
+    // 指定排序名單（理事與監事）
+    const DIRECTOR_ORDER = [
+      "杜志峰", "簡嘉琪", "葉晉佑", "葉家良", "張佳欽", "張德宇",
+      "陳韋竹", "甘坤鑫", "陳韋安", "張藤耀", "羅禹希", "王南雁", "孫效文"
+    ];
+    const SUPERVISOR_ORDER = [
+      "劉明弘", "許雅鈞", "蔡宗穎", "蕭聖霖"
+    ];
+
+    // 逐一依候選人照片比例微調構圖焦點，一律以「清晰呈現上半身」為標準
+    const PHOTO_POSITION_MAP = {
+      "葉家良": "object-center",
+      "張佳欽": "object-[50%_20%]",
+      "陳韋竹": "object-center",
+      "甘坤鑫": "object-center",
+      "杜志峰": "object-[50%_25%]",
+      "陳韋安": "object-[50%_30%]",
+      "簡嘉琪": "object-[50%_12%]",
+      "張藤耀": "object-[58%_25%]",
+      "王南雁": "object-[50%_25%]",
+      "孫效文": "object-[50%_4%]",
+      "羅禹希": "object-[62%_65%]",
+      "張德宇": "object-[52%_18%]",
+      "劉明弘": "object-center",
+      "許雅鈞": "object-center",
+      "蕭聖霖": "object-[42%_35%]",
+      "蔡宗穎": "object-[54%_25%]"
+    };
+
+    function getPhotoPath(candidate) {
+      if (candidate.photoUrl) return candidate.photoUrl;
+      if (LOCAL_PHOTO_MAP[candidate.name]) return LOCAL_PHOTO_MAP[candidate.name];
+      return `photos/${candidate.name}.jpg`;
+    }
+
+    function getPreviewPhotoPath(candidate) {
+      if (PREVIEW_PHOTO_MAP[candidate.name]) return PREVIEW_PHOTO_MAP[candidate.name];
+      return getPhotoPath(candidate);
+    }
+
+    function getPhotoPositionClass(name) {
+      return PHOTO_POSITION_MAP[name] || 'object-top';
+    }
+
+    function handlePhotoError(imgEl, name) {
+      // 若 .jpg 載入失敗，嘗試一次 .png，再失敗則顯示預設姓名頭像
+      if (!imgEl.dataset.triedPng && imgEl.src.endsWith('.jpg')) {
+        imgEl.dataset.triedPng = '1';
+        imgEl.src = `photos/${encodeURIComponent(name)}.png`;
+        return;
+      }
+      imgEl.classList.add('hidden');
+      const fallback = imgEl.nextElementSibling;
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function sortByCustomOrder(list, orderArr) {
+      return [...list].sort((a, b) => {
+        const idxA = orderArr.indexOf(a.name);
+        const idxB = orderArr.indexOf(b.name);
+        const rankA = idxA === -1 ? 9999 : idxA;
+        const rankB = idxB === -1 ? 9999 : idxB;
+        return rankA - rankB;
+      });
+    }
+
+    function getOrderedList(list) {
+      const directors = sortByCustomOrder(list.filter(c => c.role === '理事'), DIRECTOR_ORDER)
+        .map((c, idx) => ({ ...c, roleSeq: idx + 1 }));
+      const supervisors = sortByCustomOrder(list.filter(c => c.role === '監事'), SUPERVISOR_ORDER)
+        .map((c, idx) => ({ ...c, roleSeq: idx + 1 }));
+      return { directors, supervisors, combined: [...directors, ...supervisors] };
+    }
+
+    function matchesSearch(c, query) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      return (
+        (c.name && c.name.toLowerCase().includes(q)) ||
+        (c.role && c.role.toLowerCase().includes(q)) ||
+        (c.bio && c.bio.toLowerCase().includes(q)) ||
+        (c.suggestion && c.suggestion.toLowerCase().includes(q))
+      );
+    }
+
+    function buildCardHtml(c, globalIdx) {
+      const isDirector = c.role === '理事';
+      const badgeClass = isDirector
+        ? 'bg-blue-600 text-white'
+        : 'bg-purple-600 text-white';
+      const borderHover = isDirector
+        ? 'hover:border-blue-300'
+        : 'hover:border-purple-300';
+      const accentText = isDirector ? 'text-blue-600' : 'text-purple-600';
+      const avatarBg = isDirector
+        ? 'from-blue-50 to-indigo-100 text-blue-600'
+        : 'from-purple-50 to-fuchsia-100 text-purple-600';
+
+      const photoSrc = getPreviewPhotoPath(c);
+      const photoPosClass = getPhotoPositionClass(c.name);
+      const bioHtml = linkifyHtml(escapeHtml(c.bio || '（未填寫）'));
+      const sugHtml = linkifyHtml(escapeHtml(c.suggestion || '（未填寫）'));
+      const clampBio = 'line-clamp-4';
+      const clampSug = 'line-clamp-3';
+      const initialChar = (c.name || '?').slice(0, 1);
+
+      return `
+        <article
+          onclick="openProfileModal(${globalIdx})"
+          class="candidate-card group bg-white rounded-2xl shadow-sm border border-slate-200 ${borderHover} hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+        >
+          <!-- 個人照片區塊（統一 4:5 人像比例，呈現上半身） -->
+          <div class="photo-frame relative w-full aspect-[4/5] bg-slate-100 overflow-hidden border-b border-slate-100">
+            <img
+              src="${photoSrc}"
+              alt="${escapeHtml(c.name)} 個人照片"
+              loading="lazy"
+              onerror="handlePhotoError(this, '${escapeHtml(c.name)}')"
+              class="w-full h-full object-cover ${photoPosClass}"
+            />
+            <div class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br ${avatarBg}">
+              <span class="text-4xl font-extrabold">${escapeHtml(initialChar)}</span>
+              <span class="text-[11px] opacity-70 mt-1">候選人照片</span>
+            </div>
+
+            <!-- 職務與序號標籤 -->
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm ${badgeClass}">
+                ${escapeHtml(c.role)} #${c.roleSeq}
+              </span>
+            </div>
+          </div>
+
+          <!-- 文字資料區塊 -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3.5">
+              <div class="flex items-baseline justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-lg font-extrabold text-slate-900 group-hover:${accentText} transition-colors">
+                  ${escapeHtml(c.name)}
+                </h3>
+                <span class="text-[11px] font-medium text-slate-400">
+                  參選：${escapeHtml(c.role)}
+                </span>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <i class="fa-solid fa-id-card ${accentText}"></i> 個人簡歷 / 核心經歷
+                </div>
+                <div class="text-xs text-slate-700 leading-relaxed break-words ${clampBio}">${bioHtml}</div>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <i class="fa-solid fa-comment-dots text-amber-500"></i> 對協會的建議、想法或期許
+                </div>
+                <div class="text-xs text-slate-700 leading-relaxed break-words ${clampSug}">${sugHtml}</div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs no-print">
+              <span class="text-[11px] text-slate-400">點選檢視完整檔案</span>
+              <span class="font-semibold ${accentText} inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                完整資料 <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const { directors, supervisors } = getOrderedList(allCandidates);
+
+      // 更新統計數字
+      document.getElementById('stat-total-candidates').innerText = directors.length + supervisors.length;
+      document.getElementById('stat-director-count').innerText = directors.length;
+      document.getElementById('stat-supervisor-count').innerText = supervisors.length;
+      document.getElementById('tab-count-all').innerText = directors.length + supervisors.length;
+      document.getElementById('tab-count-director').innerText = directors.length;
+      document.getElementById('tab-count-supervisor').innerText = supervisors.length;
+
+      // 套用搜尋與職務篩選
+      const filteredDirectors = (currentFilter === 'all' || currentFilter === '理事')
+        ? directors.filter(c => matchesSearch(c, currentSearch))
+        : [];
+      const filteredSupervisors = (currentFilter === 'all' || currentFilter === '監事')
+        ? supervisors.filter(c => matchesSearch(c, currentSearch))
+        : [];
+
+      // 建立目前可見列表供 Modal 上/下一位切換使用
+      activeModalList = [...filteredDirectors, ...filteredSupervisors];
+
+      const secDirectors = document.getElementById('section-directors');
+      const secSupervisors = document.getElementById('section-supervisors');
+      const emptyState = document.getElementById('empty-state');
+
+      if (activeModalList.length === 0) {
+        secDirectors.classList.add('hidden');
+        secSupervisors.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (filteredDirectors.length > 0) {
+        secDirectors.classList.remove('hidden');
+        document.getElementById('badge-directors').innerText = `顯示 ${filteredDirectors.length} / ${directors.length} 位`;
+        document.getElementById('grid-directors').innerHTML = filteredDirectors
+          .map((c, idx) => buildCardHtml(c, idx))
+          .join('');
+      } else {
+        secDirectors.classList.add('hidden');
+      }
+
+      if (filteredSupervisors.length > 0) {
+        secSupervisors.classList.remove('hidden');
+        document.getElementById('badge-supervisors').innerText = `顯示 ${filteredSupervisors.length} / ${supervisors.length} 位`;
+        const offset = filteredDirectors.length;
+        document.getElementById('grid-supervisors').innerHTML = filteredSupervisors
+          .map((c, idx) => buildCardHtml(c, offset + idx))
+          .join('');
+      } else {
+        secSupervisors.classList.add('hidden');
+      }
+    }
+
+    function setRoleFilter(role) {
+      currentFilter = role;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === role;
+        if (isActive) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-900 text-white shadow-xs';
+        } else if (btn.dataset.filter === '理事') {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100';
+        } else if (btn.dataset.filter === '監事') {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200';
+        }
+      });
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val.trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (currentSearch) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+      renderAll();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      currentSearch = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      setRoleFilter('all');
+    }
+
+    // Modal 控制
+    function openProfileModal(index) {
+      if (index < 0 || index >= activeModalList.length) return;
+      activeModalIndex = index;
+      updateModalContent();
+      const modal = document.getElementById('profile-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalContent() {
+      const c = activeModalList[activeModalIndex];
+      if (!c) return;
+
+      const isDirector = c.role === '理事';
+      const badge = document.getElementById('modal-role-badge');
+      badge.innerText = `${c.role}候選人`;
+      badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${isDirector ? 'bg-blue-600 text-white' : 'bg-purple-600 text-white'}`;
+
+      document.getElementById('modal-name').innerText = c.name;
+      document.getElementById('modal-seq').innerText = `${c.role} #${c.roleSeq}`;
+
+      const photoEl = document.getElementById('modal-photo');
+      const fallbackEl = document.getElementById('modal-photo-fallback');
+      document.getElementById('modal-photo-initial').innerText = (c.name || '?').slice(0, 1);
+
+      photoEl.className = `w-full h-full object-cover ${getPhotoPositionClass(c.name)} cursor-zoom-in`;
+      photoEl.classList.remove('hidden');
+      fallbackEl.classList.add('hidden');
+      delete photoEl.dataset.triedPng;
+      photoEl.onerror = function() {
+        handlePhotoError(this, c.name);
+      };
+      photoEl.src = getPreviewPhotoPath(c);
+      photoEl.dataset.originalSrc = getPhotoPath(c);
+      photoEl.alt = `${c.name} 個人照片`;
+
+      document.getElementById('modal-bio').innerHTML = linkifyHtml(escapeHtml(c.bio || '（未填寫）'));
+      document.getElementById('modal-suggestion').innerHTML = linkifyHtml(escapeHtml(c.suggestion || '（未填寫）'));
+
+      document.getElementById('modal-counter').innerText = `${activeModalIndex + 1} / ${activeModalList.length}`;
+      document.getElementById('btn-prev-candidate').disabled = activeModalIndex <= 0;
+      document.getElementById('btn-next-candidate').disabled = activeModalIndex >= activeModalList.length - 1;
+    }
+
+    function navigateModal(step) {
+      const nextIdx = activeModalIndex + step;
+      if (nextIdx >= 0 && nextIdx < activeModalList.length) {
+        activeModalIndex = nextIdx;
+        updateModalContent();
+      }
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openPhotoLightbox() {
+      const photoEl = document.getElementById('modal-photo');
+      if (photoEl.classList.contains('hidden') || !photoEl.src) return;
+      const lb = document.getElementById('photo-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.src = photoEl.dataset.originalSrc || photoEl.src;
+      lbImg.alt = photoEl.alt;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closePhotoLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // 點擊 Modal 背景關閉 & 鍵盤操作（Esc / 左右方向鍵）
+    document.getElementById('profile-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeProfileModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      const lightboxOpen = !document.getElementById('photo-lightbox').classList.contains('hidden');
+      const modalOpen = !document.getElementById('profile-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (lightboxOpen) closePhotoLightbox();
+        else if (modalOpen) closeProfileModal();
+      } else if (modalOpen && !lightboxOpen) {
+        if (e.key === 'ArrowLeft') navigateModal(-1);
+        else if (e.key === 'ArrowRight') navigateModal(1);
+      }
+    });
+
+    // 背景透過 GAS JSONP 靜默同步最新候選人文字資料（若試算表有新增或修改即自動更新）
+    function fetchLiveData() {
+      const scriptId = 'gas_jsonp_candidates';
+      const existingScript = document.getElementById(scriptId);
+      if (existingScript) existingScript.remove();
+
+      const callbackName = 'gasCandCallback_' + Math.floor(Math.random() * 1000000);
+      window[callbackName] = function(data) {
+        delete window[callbackName];
+        const s = document.getElementById(scriptId);
+        if (s) s.remove();
+
+        if (data && data.status === 'success' && Array.isArray(data.candidates) && data.candidates.length > 0) {
+          const valid = data.candidates.filter(c => c.role === '理事' || c.role === '監事');
+          if (valid.length > 0) {
+            allCandidates = valid;
+            renderAll();
+          }
+        }
+      };
+
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = `${GAS_URL}?callback=${callbackName}&t=${new Date().getTime()}`;
+      script.onerror = function() {};
+      document.body.appendChild(script);
+    }
+
+    // 初始渲染並背景同步 GAS 最新資料
+    renderAll();
+    fetchLiveData();
+  </script>
+</body>
+</html>
